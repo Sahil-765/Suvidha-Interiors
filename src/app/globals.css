@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-white: #ffffff;
+  --color-ink: #1c1915;
+  --color-brass: #b8a06e;
+  --color-deep-brass: #7d6535;
+  --color-sandstone: #c2b59b;
+  --color-walnut: #3a3024;
+  --color-linen: #f7f4ee;
+  --color-hairline: #e4ddd0;
+
+  --font-heading: var(--font-marcellus), Georgia, serif;
+  --font-body: var(--font-figtree), system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+  }
+
+  body {
+    background-color: var(--color-white);
+    color: var(--color-ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-deep-brass);
+    outline-offset: 2px;
+  }
+}
+
+/* Signature detail: fine fluted lines inspired by wall panelling, used sparingly */
+.fluted-rule {
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(184, 160, 110, 0.32) 0px,
+    rgba(184, 160, 110, 0.32) 1px,
+    transparent 1px,
+    transparent 9px
+  );
+}
+
+.fluted-surface {
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(194, 181, 155, 0.08) 0px,
+    rgba(194, 181, 155, 0.08) 1px,
+    transparent 1px,
+    transparent 14px
+  );
+}
+
+/* Hero Ken Burns smooth zoom */
+@keyframes kenBurnsZoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.08);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsZoom 9s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+}
+
+/* Above-the-fold staggered entrance (keeps opacity visible for fast LCP) */
+@keyframes heroRise {
+  0% {
+    transform: translateY(12px);
+    opacity: 0.75;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-hero-rise {
+  animation: heroRise 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Editorial nav underline reveal */
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  height: 1.5px;
+  background-color: var(--color-brass);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Service card slide-in overlay (inspired by suvidhainteriors.com) */
+.service-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out;
+}
+
+.service-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-brass);
+}
+
+.service-card-overlay {
+  position: absolute;
+  inset: 0;
+  transform: translateX(100%);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  background-color: rgba(58, 48, 36, 0.94);
+}
+
+.service-card:hover .service-card-overlay,
+.service-card:focus-within .service-card-overlay {
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-burns,
+  .animate-hero-rise {
+    animation: none;
+  }
+  .service-card,
+  .service-card-overlay,
+  .nav-link-underline::after {
+    transition: none;
+  }
+}
